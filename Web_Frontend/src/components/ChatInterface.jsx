@@ -9,6 +9,8 @@ const API_CONFIG = {
   ENDPOINT: '/query',  
 };
 
+const AI_OFFLINE_MESSAGE = 'DATIN is online, but its AI service is unavailable because the Docker backend is not running. Please ask the administrator to start Docker. The AI backend is not hosted 24/7 due to limited hardware funding.';
+
 const ChatInterface = () => {
   const [message, setMessage] = useState('');
   const [showDropdown, setShowDropdown] = useState(false);
@@ -117,9 +119,11 @@ const ChatInterface = () => {
           
           if (error.response.status === 422) {
             errorContent = 'The server could not process your request format. This might be an API compatibility issue.';
+          } else if (error.response.status === 404) {
+            errorContent = AI_OFFLINE_MESSAGE;
           }
         } else if (error.request) {
-          errorContent = 'Could not reach the server. Please check if the FastAPI backend is running.';
+          errorContent = AI_OFFLINE_MESSAGE;
         }
         
         const errorMessage = {
