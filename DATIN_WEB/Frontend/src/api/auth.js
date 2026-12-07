@@ -1,7 +1,10 @@
 import axios from 'axios';
 import { AUTH_BASE_URL } from './config';
 
-const api = axios.create({ baseURL: AUTH_BASE_URL });
+const api = axios.create({
+  baseURL: AUTH_BASE_URL,
+  timeout: 10000,
+});
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('datinToken');
@@ -48,6 +51,22 @@ export async function verifySignupOtp(email, otp) {
 export async function resendSignupOtp(email) {
   const { data } = await api.post('/resend-signup-otp', {
     email: email.trim().toLowerCase(),
+  });
+  return data;
+}
+
+export async function sendForgotPasswordOtp(email) {
+  const { data } = await api.post('/forgot-password-otp', {
+    email: email.trim().toLowerCase(),
+  });
+  return data;
+}
+
+export async function resetPassword(email, otp, newPassword) {
+  const { data } = await api.post('/reset-password', {
+    email: email.trim().toLowerCase(),
+    otp: otp.trim(),
+    newPassword,
   });
   return data;
 }

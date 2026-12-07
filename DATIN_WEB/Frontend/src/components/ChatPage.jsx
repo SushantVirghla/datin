@@ -161,7 +161,7 @@ const ChatPage = ({ user, onChatSaved }) => {
         id: aiMsgId,
         sender: 'ai',
         isError: true,
-        content: 'DATIN not online',
+        content: 'DATIN not online, ask admin to docker UP',
         errorCode: errCode,
         errorDetail: errDetail,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
