@@ -221,6 +221,14 @@
   letter-spacing: -0.01em;
 }
 
+.chatpage-error-description {
+  font-family: var(--font-main);
+  font-size: 0.88rem;
+  font-weight: 350;
+  color: #5f6368;
+  line-height: 1.5;
+}
+
 .chatpage-error-code {
   font-family: -apple-system, BlinkMacSystemFont, "SF Mono", "Menlo", monospace;
   font-size: 0.76rem;

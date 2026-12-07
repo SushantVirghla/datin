@@ -146,6 +146,10 @@ const ChatPage = ({ user, onChatSaved }) => {
       setMessages(allMessages);
       saveChat(allMessages, title);
     } catch (error) {
+      const errorStatus = error?.status || error?.response?.status;
+      const isAiServiceUnavailable =
+        errorStatus === 404 || error?.code === 'ERR_CONNECTION_REFUSED';
+
       let errCode = error?.code;
       if (!errCode && error?.status) {
         errCode = `HTTP_${error.status}`;
@@ -162,6 +166,7 @@ const ChatPage = ({ user, onChatSaved }) => {
         sender: 'ai',
         isError: true,
         content: 'DATIN not online, ask admin to docker UP',
+        isAiServiceUnavailable,
         errorCode: errCode,
         errorDetail: errDetail,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -226,10 +231,21 @@ const ChatPage = ({ user, onChatSaved }) => {
                 <div className={`chatpage-msg-bubble ${isErrorMsg ? 'chatpage-msg-bubble-error' : ''}`}>
                   {isErrorMsg ? (
                     <div className="chatpage-error-block">
-                      <span className="chatpage-error-title">DATIN not online</span>
-                      <span className="chatpage-error-code">
-                        Error: {msg.errorDetail || 'Connection refused'} {msg.errorCode ? `(${msg.errorCode})` : ''}
-                      </span>
+                      {msg.isAiServiceUnavailable ? (
+                        <>
+                          <span className="chatpage-error-title">DATIN is online, but its AI service is unavailable</span>
+                          <span className="chatpage-error-description">
+                            The Docker-hosted AI backend is not running. Please contact the administrator and ask them to start Docker. The AI backend is not hosted 24/7 because of limited hardware funding.
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <span className="chatpage-error-title">DATIN not online</span>
+                          <span className="chatpage-error-code">
+                            Error: {msg.errorDetail || 'Connection refused'} {msg.errorCode ? `(${msg.errorCode})` : ''}
+                          </span>
+                        </>
+                      )}
                     </div>
                   ) : msg.isStreaming && !msg.content ? (
                     <div className="chatpage-msg-loading" style={{ padding: '0.2rem 0' }}>
